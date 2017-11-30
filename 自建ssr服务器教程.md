@@ -1,6 +1,252 @@
-# 自建ss/ssr教程很简单，整个教程分三步：
-第一步：购买VPS服务器
+### 自建ss/ssr教程很简单，整个教程分三步：
 
-第二步：一键部署VPS服务器
+***
 
-第三步：一键加速VPS服务器 （谷歌BBR加速，推荐）
+1. 购买VPS服务器
+2. 一键部署VPS服务器
+3. 一键加速VPS服务器 （谷歌BBR加速，推荐）
+
+***
+### 第一步：购买VPS服务器
+
+VPS服务器需要选择国外的，首选国际知名的vultr，速度不错、稳定且性价比高。
+
+vultr注册地址： https://www.vultr.com/?ref=7257917 （全球15个服务器位置可选，KVM框架）
+
+注册并邮件激活账号，充值后即可购买服务器。充值方式是信用卡或paypal或支付宝(2017年8月30日Vutrl支持支付宝付款，最低充值10美元即70元左右）。paypal注册地址：https://www.paypal.com （paypal是国际知名的第三方支付服务商，相当于国内的支付宝。注册一下账号，绑定信用卡即可购买国外商品）
+
+2.5美元/月的服务器配置信息：单核 512M内存 20G SSD硬盘 100M带宽 500G流量/月
+
+5美元/月的服务器配置信息：单核 1G内存 25G SSD硬盘 100M带宽 1000G流量/月
+
+10美元/月的服务器配置信息：单核 2G内存 40G SSD硬盘 100M带宽 2000G流量/月
+
+20美元/月的服务器配置信息：2cpu 4G内存 60G SSD硬盘 100M带宽 3000G流量/月
+
+40美元/月的服务器配置信息：4cpu 8G内存 100G SSD硬盘 100M带宽 4000G流量/月
+
+**vultr实际上是折算成小时来计费的，比如服务器是5美元1个月，那么每小时收费为5/30/24=0.0069美元 会自动从账号中扣费，只要保证账号有钱即可。如果你部署的服务器实测后不理想，你可以把它删掉（destroy），重新换个地区的服务器来部署，很方便。温馨提醒：同样的服务器位置，不同的宽带类型和地区所搭建的账号的翻墙速度会不同，所以最好亲测一下。**
+
+**计费从你开通服务器开始算的，不管你有没有使用，即使服务器处于关机状态仍然会计费，如果你没有开通服务器就不算。比如你今天早上开通了服务器，但你有事情，晚上才部署，那么这段时间是会计费的。同理，如果你早上删掉服务器，第二天才开通新的服务器，那么这段时间是不会计费的。**
+
+如图：
+
+![](https://raw.githubusercontent.com/Alvin9999/pac2/master/pp100.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/pac2/master/pp101.png)
+
+购买vps服务器时，**推荐选择CentOS 6.X64位的系统（系统版本不要选的太高，不要选centos7！centos7默认的防火墙可能会干扰ssr的正常连接！）**。完成购买后，找到系统的密码记下来，部署服务器时需要用到。如图：
+
+![](https://raw.githubusercontent.com/Alvin9999/crp_up/master/pac%E6%95%99%E7%A8%8B01.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/crp_up/master/pac%E6%95%99%E7%A8%8B02.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/crp_up/master/pac%E6%95%99%E7%A8%8B04.png)
+
+**默认是centos7系统，点击图中的CentOS几个字，会弹出centos6，然后选中它！vps操作系统不要选cento7，因为选它很可能会影响ssr的正常连接。**
+
+接下来这一步是开启vps的ipv6 ip，**选填项**。如果你的电脑系统可以用ipv6，那么可以勾选此项。大多数用户没有这个需求，但有一些用户可能会用到。
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/ssripv6-01.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/crp_up/master/pac%E6%95%99%E7%A8%8B05.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/crp_up/master/pac%E6%95%99%E7%A8%8B06.png)
+
+如果你开启了vps的ipv6，那么在后台的settings选项可以找到服务器的ipv6 ip。在部署SSR账号时，你用ipv6 ip就行。整个部署及使用过程中，记得把电脑系统开启ipv6。
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/ssripv6-02.png)
+
+***
+### 第二步：部署VPS服务器
+
+购买服务器后，需要部署一下。因为你买的是虚拟东西，而且又远在国外，我们需要一个叫Xshell的软件来远程部署。Xshell windows版下载地址：
+
+[国外云盘1下载](https://nofile.io/f/eb5dUzYMQK4/Xshell_setup_wm.exe) 提取密码：666
+
+[国外云盘2下载](https://www.adrive.com/public/NdK3Ez/Xshell_setup_wm.exe) 密码：123
+
+[百度软件中心](http://rj.baidu.com/soft/detail/15201.html?ald)
+
+如果你是苹果电脑操作系统，请自行搜索并下载能远程连接vps服务器的软件的MAC版，关键词可以这样搜索“Mac OS X 平台有哪些好用的 SSH 客户端"
+
+***
+部署教程：
+
+下载xshell软件并安装后，打开软件
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/xshell11.png)
+
+选择文件，新建
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/xshell12.png)
+
+随便取个名字，然后把你的服务器ip填上
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/xshell13.png)
+
+连接国外ip即服务器时，软件会先后提醒你输入用户名和密码，用户名linux系统默认都是root，密码是购买服务器后的cent系统的密码。
+
+**如果开好了服务器，发现xshell死活连不上，多半是开的服务器ip被墙了，遇到这种情况，把服务器删掉，重新开个新的服务器即可，可以是同地区的也可以选择其它地区。（先确定是否正确输入密码）**
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/xshell14.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/xshell15.png)
+
+连接成功后，会出现如上图所示，之后就可以复制粘贴代码部署了。
+
+**以下分享一个好用的代码：**
+
+CentOS/Debian/Ubuntu ShadowsocksR单/多端口一键管理脚本：
+
+yum -y install wget
+
+wget -N --no-check-certificate https://softs.fun/Bash/ssr.sh && chmod +x ssr.sh && bash ssr.sh
+
+备用下载地址：
+
+yum -y install wget
+
+wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubi/doubi/master/ssr.sh && chmod +x ssr.sh && bash ssr.sh
+
+———————————————————代码分割线————————————————
+
+上面的代码第一个有2行，第二个有3行，复制时要一起复制下来，以下脚本类似。复制上面的代码到VPS服务器里，安装脚本后，以后只需要运行这个快捷命令就可以出现下图的界面进行设置，快捷管理命令为：bash ssr.sh
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/8.png)
+
+如上图出现管理界面后，**输入数字1来安装SSR服务端**。如果输入1后不能进入下一步，那么请退出xshell，重新连接vps服务器，然后输入快捷管理命令bash ssr.sh 再尝试。
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/9.png)
+
+根据上图提示，依次输入自己想设置的**端口和密码 (密码建议用复杂点的字母组合，图中的密码只是作为演示用)**，回车键用于确认
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/10.png)
+
+如上图，选择想设置的**加密方式**，比如10，按回车键确认
+
+接下来是选择**协议插件**，如下图：
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/11.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/12.png)
+
+选择并确认后，会出现上图的界面，提示你是否选择兼容原版，这里的原版指的是SS客户端，可以根据需求进行选择，演示选择n
+
+之后进行混淆插件的设置，如下面
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/13.png)
+
+**（注意：有的地区需要把混淆设置成plain才好用。因为混淆不总是有效果，要看各地区的策略的，有时候不混淆（plain）让其看起来像随机数据更好。）**进行混淆插件的设置后，会依次提示你对设备数、单线程限速和端口总限速进行设置，默认值是不进行限制，个人使用的话，选择默认即可，即直接敲回车键。
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/14.png)
+
+之后代码就正式自动部署了，到下图所示的位置，提示你下载文件，输入：y
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/15.png)
+
+耐心等待一会，出现下面的界面即部署完成：
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/16.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/17.png)
+
+根据上图就可以看到自己设置的SSR账号信息，包括IP、端口、密码、加密方式、协议插件、混淆插件。如果之后想修改账号信息，直接输入快捷管理命令：bash ssr.sh 进入管理界面，选择相应的数字来进行一键修改。例如：
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/22.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/23.png)
+
+**脚本演示结束。**
+***
+### 第三步：一键加速VPS服务器
+
+此加速教程为谷歌BBR加速,Vultr的服务器框架可以装BBR加速，加速后对速度的提升很明显，所以推荐部署加速脚本。该加速方法是开机自动启动，部署一次就可以了。
+
+按照第二步的步骤，连接服务器ip，登录成功后，在命令栏里粘贴以下代码：
+
+【谷歌BBR加速教程】
+
+yum -y install wget
+
+wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh
+
+chmod +x bbr.sh
+
+./bbr.sh
+
+把上面整个代码复制后粘贴进去，不动的时候按回车，然后耐心等待，最后重启vps服务器即可。
+
+演示开始，如图：
+
+复制并粘贴代码后，按回车键确认
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/18.png)
+
+如下图提示，按任意键继续部署
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/19.png)
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/20.png)
+
+部署到上图这个位置的时候，等待3～6分钟
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/21.png)
+
+最后输入y重启服务器或者手动输入代码reboot来确保加速生效。
+
+***
+【SSR客户端下载】
+
+Windows SSR客户端 [下载地址](https://github.com/shadowsocksr-backup/shadowsocksr-csharp/releases) [备用下载地址](https://nofile.io/f/6Jm7WJCyOVv/ShadowsocksR-4.7.0-win.7z)
+
+MAC SSR客户端 [下载地址](https://github.com/shadowsocksr-backup/ShadowsocksX-NG/releases) [备用下载地址](https://nofile.io/f/jgMWFwCBonU#ab0d3c3b6ac54482)
+
+[Linux客户端一键安装配置使用脚本(使用方法见注释)](https://github.com/the0demiurge/CharlesScripts/blob/master/charles/bin/ssr) 或者采用图形界面的[linux ssr客户端](https://github.com/erguotou520/electron-ssr/releases)
+
+安卓SSR客户端 [下载地址](https://github.com/shadowsocksr-backup/shadowsocksr-android/releases) [备用下载地址](https://nofile.io/f/GRWw7PbADrc#1c6c32f969e7f5d9)
+
+苹果手机SSR客户端：Potatso Lite、Potatso、shadowrocket都可以作为SSR客户端，但这些软件目前已经在国内的app商店下架，可以用美区的appid账号来下载。但是，如果你配置的SSR账号兼容SS客户端，或者协议选择origin且混淆选择plain，那么你可以选择苹果SS客户端软件（即协议和混淆可以不填），APP商店里面有很多，比如：openwingy、superwingy、bestwingy、wingy+、greatwingy等。
+
+**有了账号后，打开SSR客户端，填上信息，这里以windows版的SSR客户端为例子：**
+
+![](https://raw.githubusercontent.com/Alvin9999/PAC/master/ss/25.png)
+
+在对应的位置，填上服务器ip、服务器端口、密码、加密方式、协议和混淆，最后将浏览器的代理设置为（http）127.0.0.1和1080即可。账号的端口号就是你自己设置的，而要上网的浏览器的端口号是1080，固定的，谷歌浏览器可以通过 SwitchyOmega 插件来设置。
+
+启动SSR客户端后，右键SSR客户端图标，选择第一个“系统代理模式”，里面有3个子选项，选择"全局模式“，之后就可以用浏览器设置好了的代理模式（http）127.0.0.1和1080翻墙，此模式下所有的网站都会走SSR代理。
+
+![](https://user-images.githubusercontent.com/12132898/32225069-cfe6195a-be7e-11e7-99e0-e2fa98f93b1f.png)
+
+***
+### 常见问题参考解决方法：
+
+1、用了一段时间发现ssr账号用不了了？
+
+多半是被墙了，即ip失效。首先ping一下自己的ip，看看能不能ping的通，ping不通那么就是ip被墙了，遇到这种情况重新部署一个新的服务器，新的服务器就是新的ip。关于怎么ping ip的方法，可以自行网上搜索，很简单。vultr服务商是折算成小时计费，且开通和删除服务器非常方便（新服务器即新ip。大多数vps服务商都没有这样的服务，一般的vps服务商可能会提供更换1次ip的服务，如果你买的是别家的vps，一定要了解是否能够更换ip，假如不能，那么万一你的ip不幸被墙，钱就打水漂了）。
+
+2、刚搭建好的ssr账号，ip能ping通，但是还是用不了？
+
+首选排除杀毒软件的干扰，尤其是国产杀毒软件，比如360安全卫生、360杀毒软件、腾讯管家、金山卫生等。这些东西很容易干扰翻墙上网，如果你的电脑安装了这样的东西，建议至少翻墙时别用。其次，检查下SSR信息是否填写正确。浏览器的代理方式是否是ssr代理，即127.0.0.1 1080端口。如果以上条件都排除，还是用不了，那么可以更换端口、加密方式、协议、混淆，或者更换服务器位置。
+
+3、vps的服务器操作系统不要用的太高，太高可能会因为系统的防火墙问题导致搭建的SSR账号连不上，如果你用的centos系统，建议用centos6，不要用centos7。如果你前面不小心装了centos7系统，那么只能重装系统或者重新部署新的vps服务器。
+
+4、vultr服务商提供的vps服务器是单向流量计算，有的vps服务商是双向流量计算，单向流量计算对于用户来说更实惠。因为我们是在vps服务器上部署SSR服务端后，再用SSR客户端翻墙，所以SSR服务端就相当于中转，比如我们看一个视频，必然会产生流量，假如消耗流量80M，那么VPS服务器会产生上传80M和下载80M流量，vultr服务商只计算单向的80M流量。如果是双向计算流量，那么会计算为160M流量。
+
+5、如果你想把搭建的账号给多人使用，不用额外设置端口，因为一个账号就可以多人使用。一般10美元的服务器可以同时支持100人在线使用。
+
+6、vultr服务器每月有流量限制，超过限制后服务器不会被停止运行，但是超出的流量会被额外收费。北美和西欧地区的服务器超出流量后，多出的部分收费为0.01美元/G。新加坡和日本东京（日本）为0.025美元/G，悉尼（澳大利亚）为0.05美元/G。把vultr服务器删掉，开通新的服务器，流量会从0开始重新计算。
+
+7、vultr怎样才能申请退款呢？
+
+vultr和其他的国外商家一样，都是使用工单的形式与客服联系，如果需要退款，直接在后台点击support，选择open ticket新开一个工单，选择billing question财务问题，简单的在文本框输入你的退款理由即可，甚至可以不需要理由。简单的说 Please refund all the balance in my account. 即可。工单提交以后一般很快就可以给你确认退款，若干个工作日后就会退回你的支付方式。
+
+8、如果自己想购买其它商家的vps，可以用百度或者google搜索。网上搜到了部分结果：搬瓦工、Linode、DigitalOcean 。
+
+9、有的地区需要把混淆参数设置成plain才好用。因为混淆不总是有效果，要看各地区的策略，有时候不混淆（plain）让其看起来像随机数据更好。
+
+***
+
+**鸣谢参考教程：**[秋水逸冰 ](https://teddysun.com/392.html)[91yun ](https://www.91yun.co/archives/5174)[doub.bid](https://doub.bid/ss-jc42/)
+
+***
