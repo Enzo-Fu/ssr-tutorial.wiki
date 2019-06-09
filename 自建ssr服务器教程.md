@@ -11,7 +11,7 @@
 
 VPS服务器需要选择国外的，首选国际知名的vultr，速度不错、稳定且性价比高。
 
-vultr注册地址： https://www.vultr.com/?ref=7815444-4F （全球15个服务器位置可选，KVM框架）
+vultr注册地址： https://www.vultr.com/?ref=7257917 （全球15个服务器位置可选，KVM框架）
 搬瓦工注册地址：https://bandwagonhost.com/aff.php?aff=38473
 
 注册并邮件激活账号，充值后即可购买服务器。充值方式是信用卡或paypal或支付宝(2017年8月30日Vutrl支持支付宝付款，最低充值10美元即70元左右）。paypal注册地址：https://www.paypal.com （paypal是国际知名的第三方支付服务商，相当于国内的支付宝。注册一下账号，绑定信用卡即可购买国外商品）
@@ -102,13 +102,13 @@ CentOS/Debian/Ubuntu ShadowsocksR单/多端口一键管理脚本：
 
 yum -y install wget
 
-wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubiBackup/doubi/master/ssr.sh && chmod +x ssr.sh && bash ssr.sh
+wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubiBackup/doubi/master/ssrmu.sh && chmod +x ssrmu.sh && bash ssrmu.sh
 
 备用下载地址：
 
 yum -y install wget
 
-wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubiBackup/doubi/master/ssrmu.sh && chmod +x ssrmu.sh && bash ssrmu.sh
+wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubiBackup/doubi/master/ssr.sh && chmod +x ssr.sh && bash ssr.sh
 
 ———————————————————代码分割线————————————————
 
